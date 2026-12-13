@@ -21,7 +21,7 @@ export async function rescheduleDeliveries(db: Database, customerId: string, new
 
     if (slots[0]?.available) {
       await db.query("UPDATE deliveries SET scheduled_date = $1 WHERE id = $2", [newDate, d.id]);
-      updated.push({ id: d.id, date: formatDate2(new Date(newDate)) });
+      updated.push({ id: d.slotId, date: formatDate2(new Date(newDate)) });
     }
   }
 
